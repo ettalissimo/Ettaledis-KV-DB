@@ -9,6 +9,22 @@ int main(){
     const char* SERVER_IP = "127.0.0.1";
     const int PORT = 8080;
 
+    // UI-styling
+    const char* BANNER = R"(
+   ,ggggggg,                                                                     
+ ,dP""""""Y8b   I8      I8               ,dPYb,               8I                 
+ d8'    a  Y8   I8      I8               IP'`Yb               8I                 
+ 88     "Y8P'8888888888888888            I8  8I  gg           8I   gg            
+ `8baaaa        I8      I8               I8  8'  ""           8I   ""            
+,d8P""""        I8      I8     ,gggg,gg  I8 dP   gg     ,gggg,8I   gg     ,g,    
+d8"             I8      I8    dP"  "Y8I  I8dP    88    dP"  "Y8I   88    ,8'8,   
+Y8,            ,I8,    ,I8,  i8'    ,8I  I8P     88   i8'    ,8I   88   ,8'  Yb  
+`Yba,,_____,  ,d88b,  ,d88b,,d8,   ,d8b,,d8b,_ _,88,_,d8,   ,d8b,_,88,_,8'_   8) 
+  `"Y8888888  8P""Y8  8P""Y8P"Y8888P"`Y88P'"Y888P""Y8P"Y8888P"`Y88P""Y8P' "YY8P8P 
+                                                                                    v1.0 - Oussama ETTAOUIL
+    )";
+
+
     // 1. Create a TCP socket
     // AF_INET → IPv4 addresses (e.g. 192.168.1.1)
 	// AF_INET6 → IPv6 addresses (e.g. 2001:db8::1)
@@ -45,7 +61,8 @@ int main(){
 
     //4- send a request to the server
 
-    std::cout << "Ettaledis KV DB "<< std::endl;
+    std::cout << BANNER << std::endl;
+    std::cout << "Ettaledis KV DB - Client Side: \n Enter your command:"<< std::endl;
 
     std::string request = ""; //fill later
     while(1){

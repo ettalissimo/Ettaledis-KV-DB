@@ -1,5 +1,17 @@
 ## Ettaledis — Redis-lite clone
 
+   ,ggggggg,                                                                     
+ ,dP""""""Y8b   I8      I8               ,dPYb,               8I                 
+ d8'    a  Y8   I8      I8               IP'`Yb               8I                 
+ 88     "Y8P'8888888888888888            I8  8I  gg           8I   gg            
+ `8baaaa        I8      I8               I8  8'  ""           8I   ""            
+,d8P""""        I8      I8     ,gggg,gg  I8 dP   gg     ,gggg,8I   gg     ,g,    
+d8"             I8      I8    dP"  "Y8I  I8dP    88    dP"  "Y8I   88    ,8'8,   
+Y8,            ,I8,    ,I8,  i8'    ,8I  I8P     88   i8'    ,8I   88   ,8'  Yb  
+`Yba,,_____,  ,d88b,  ,d88b,,d8,   ,d8b,,d8b,_ _,88,_,d8,   ,d8b,_,88,_,8'_   8) 
+  `"Y8888888  8P""Y8  8P""Y8P"Y8888P"`Y88P'"Y888P""Y8P"Y8888P"`Y88P""Y8P' "YY8P8P
+
+
 *My way to learn Redis*
 
 ## Roadmap to follow
@@ -108,4 +120,30 @@ while (true) {                          // outer: accept new clients
     }
     close(client_fd);                   // only close once inner loop ends
 }
+```
+
+#### Figlet Art for the banner 
+
+the idea is to generate the banner once, outside your program, and embed it as a string.
+
+We could use A figlet library for C++ such as libfiglet, but pulling in a dependency just to print a banner isn’t worth it, and the client side would then need figlet installed on every machine.A pre-generated string has no dependencies.
+
+1 - Run figlet in your terminal (`sudo apt install figlet` if not installed):
+
+`figlet Ettalidis-client`
+
+2- Paste the output into client code as a raw string literal, so the backslashes and quotes figlet produces don’t need escaping:
+
+```cpp
+   const char* BANNER = R"(
+     your figlet output here
+   )";
+```
+
+Everything between R"( and )" is taken literally, including newlines.
+
+3- Print it once at startup, before the input loop:
+
+```cpp
+   std::cout << BANNER << std::endl;
 ```
